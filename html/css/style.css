@@ -1022,3 +1022,4 @@ a.svc { color: inherit; }
 .posts--portrait .post__img{aspect-ratio:7/8}
 .posts--portrait .post:nth-child(2) img{object-position:50% 75%}
 .posts--portrait .post:nth-child(3) img{object-position:50% 32%}
+@media(max-width:700px){.table-wrap>.table{min-width:0;table-layout:fixed}.table-wrap>.table th,.table-wrap>.table td{padding:10px;font-size:14px;line-height:1.4;overflow-wrap:break-word}.table-wrap>.table thead th{font-size:12.5px}.table-wrap>.table th:first-child{width:55%}.table-wrap>.table td:last-child{color:var(--blue);font-weight:700}}
