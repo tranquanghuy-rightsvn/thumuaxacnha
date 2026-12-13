@@ -49,7 +49,7 @@
 .tv-step__out { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 10px; border-radius: 3px; background: var(--blue-light); font-size: 13.5px; font-weight: 600; color: var(--blue-dark); }
 
 /* bảng */
-.with-side > .article-wrap .article__body .tv-table table { display: table; margin: 18px 0 24px; font-size: 15px; }
+.with-side > .article-wrap .article__body.tv-body .tv-table table { display: table; margin: 18px 0 24px; font-size: 15px; }
 .article__body .tv-table th { background: var(--blue); border-color: var(--blue); color: var(--white); }
 .article__body .tv-table td { padding: 12px 14px; }
 .article__body .tv-table td:first-child { font-weight: 600; color: var(--title); }
@@ -64,7 +64,7 @@
 /* ảnh */
 .article__body .tv-figure { margin: 22px 0 24px; }
 .tv-figure__media { overflow: hidden; aspect-ratio: 16 / 9; border-radius: 4px; background: var(--gray); }
-.with-side > .article-wrap .article__body .tv-figure img { width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: 50% 55%; }
+.article__body.tv-body .tv-figure .tv-figure__media img { width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: 50% 55%; }
 .article__body .tv-figure figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; }
 .tv-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .tv-figures .tv-figure__media { aspect-ratio: 4 / 3; }
@@ -90,7 +90,7 @@
 /* thẻ liên hệ */
 .tv-contact { border: 1px solid #bcd9f5; border-radius: 4px; overflow: hidden; }
 .tv-contact__head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--blue-dark); color: var(--white); }
-.with-side > .article-wrap .article__body .tv-contact__head img { flex: none; width: 52px; height: 52px; margin: 0; border-radius: 4px; }
+.article__body.tv-body .tv-contact .tv-contact__head img { flex: none; width: 52px; height: 52px; margin: 0; border-radius: 4px; }
 .article__body .tv-contact__head p { margin: 0; font-size: 14.5px; }
 .article__body .tv-contact__head h3 { margin: 2px 0 0; color: var(--white); }
 .article__body .tv-contact ul { display: grid; gap: 10px; padding: 18px 20px 0; }
@@ -112,7 +112,7 @@
   .tv-step:not(:last-child)::after { left: 17px; top: 36px; }
   /* bảng thành thẻ xếp dọc, không phải cuộn ngang */
   .tv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .with-side > .article-wrap .article__body .tv-table table, .tv-table tbody, .tv-table tr, .tv-table td { display: block; }
+  .with-side > .article-wrap .article__body.tv-body .tv-table table, .tv-table tbody, .tv-table tr, .tv-table td { display: block; }
   .tv-table tr { margin-bottom: 10px; border: 1px solid #d7dee8; border-radius: 4px; overflow: hidden; }
   .article__body .tv-table td { border: 0; padding: 10px 14px; }
   .article__body .tv-table td:first-child { background: var(--blue-light); }
@@ -120,3 +120,20 @@
   .article__body .tv-contact__cta .button { flex: 1 1 100%; margin: 0; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .tv-faq__item summary::after { transition: none; } }
+
+/* ---------- trang dịch vụ: chữ cạnh ảnh + lưới 3 ảnh ---------- */
+.tv-part { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: center; margin: 22px 0; padding-top: 22px; border-top: 1px solid #d7dee8; }
+.tv-part--rev > .tv-figure { order: -1; }
+.article__body .tv-part h3 { margin: 0 0 10px; }
+.article__body .tv-part .tv-figure { margin: 0; }
+.tv-part .tv-figure__media, .tv-figures--3 .tv-figure__media { aspect-ratio: 4 / 3; }
+.tv-figures--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; margin: 18px 0 26px; }
+.article__body .tv-figures--3 .tv-figure { margin: 0; }
+/* bảng ngoài khung có cột bên */
+.article__body.tv-body .tv-table table { margin: 18px 0 24px; font-size: 15px; }
+@media (max-width: 640px) {
+  .tv-part { grid-template-columns: 1fr; gap: 14px; }
+  .tv-part--rev > .tv-figure { order: 0; }
+  .tv-figures--3 { grid-template-columns: 1fr 1fr; }
+  .article__body.tv-body .tv-table table { display: block; }
+}
