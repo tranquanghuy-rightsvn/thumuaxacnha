@@ -92,7 +92,7 @@
 .tv-contact__head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--blue-dark); color: var(--white); }
 .article__body.tv-body .tv-contact .tv-contact__head img { flex: none; width: 52px; height: 52px; margin: 0; border-radius: 4px; }
 .article__body .tv-contact__head p { margin: 0; font-size: 14.5px; }
-.article__body .tv-contact__head h3 { margin: 2px 0 0; color: var(--white); }
+.article__body .tv-contact__head h2 { margin: 2px 0 0; font-size: 20px; color: var(--white); text-transform: none; }
 .article__body .tv-contact ul { display: grid; gap: 10px; padding: 18px 20px 0; }
 .article__body .tv-contact li { display: flex; gap: 10px; }
 .tv-contact li .ico { margin-top: 4px; font-size: 20px; color: var(--blue-2); }
@@ -136,4 +136,30 @@
   .tv-part--rev > .tv-figure { order: 0; }
   .tv-figures--3 { grid-template-columns: 1fr 1fr; }
   .article__body.tv-body .tv-table table { display: block; }
+}
+
+/* thẻ liên hệ cuối trang: thông tin bên trái, nút bên phải */
+.tv-contact-wrap { margin-top: 28px; }
+.tv-contact { background: var(--white); }
+.tv-contact__body { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.article__body .tv-contact ul { padding: 18px 20px; }
+.tv-contact li a { font-weight: 700; color: var(--blue-dark); }
+.tv-contact li a:hover { color: var(--blue-2); }
+.article__body .tv-contact__cta .button { margin: 0; white-space: nowrap; }
+.article__body .tv-contact__cta { flex: none; }
+@media (max-width: 767px) {
+  .tv-contact__body { flex-direction: column; align-items: stretch; gap: 0; }
+  .tv-contact__cta { padding-top: 0; }
+}
+
+/* quy trình dạng ngang (từ 900px), điện thoại vẫn xếp dọc cho dễ đọc */
+@media (min-width: 900px) {
+  .article__body .tv-steps--row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; }
+  .article__body .tv-steps--row .tv-step { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0; padding: 0; }
+  .tv-steps--row .tv-step:not(:last-child)::after { left: calc(50% + 30px); right: calc(-50% + 14px); top: 21px; bottom: auto; width: auto; height: 2px; }
+  .tv-steps--row .tv-step__card { display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%; padding: 18px 14px; }
+  .article__body .tv-steps--row .tv-step h3 { font-size: 16.5px; text-align: center; }
+  .article__body .tv-steps--row .tv-step p { font-size: 15px; line-height: 1.6; text-align: center; }
+  .tv-steps--row .tv-step__out { margin-top: auto; text-align: center; }
+  .article__body .tv-steps--row .tv-step p { margin-bottom: 12px; }
 }
