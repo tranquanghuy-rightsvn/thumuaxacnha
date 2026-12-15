@@ -236,3 +236,17 @@
     if (document.readyState === 'complete') startLazy(); else window.addEventListener('load', startLazy);
   }
 })();
+
+/* home gallery: video starts paused; the big play button starts it with controls */
+(function () {
+  document.querySelectorAll('.site-video').forEach(function (box) {
+    var video = box.querySelector('video');
+    var btn = box.querySelector('.site-video__play');
+    if (!video || !btn) return;
+    btn.addEventListener('click', function () {
+      box.classList.add('is-playing');
+      video.controls = true;
+      video.play();
+    });
+  });
+})();
