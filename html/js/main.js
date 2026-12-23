@@ -212,6 +212,73 @@
     pickOption(qCap, params.get('cap'));
   }
 
+  /* ---------- form liên hệ báo giá: gửi về Google Apps Script (lưu Sheet + email) ---------- */
+  var GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycby_AtWj2O5rZ-gcv2JHDWZ6DLP0U5UYe1Lnlh_2rlFKRzmYIDW6Ew8v8C4ONwT_5KcWQg/exec';
+  var form = $('#contactForm');
+  if (form) {
+    var phone = form.elements.phone;
+    var phoneField = phone.closest('.field');
+    var submit = $('[type="submit"]', form);
+    var submitText = submit.textContent;
+    var msg = $('.js-form-msg', form);
+    var sending = false;
+    // chọn sẵn dịch vụ khi khách đi từ trang Bảng giá: /lien-he?dv=...
+    pickOption(form.elements.service, new URLSearchParams(location.search).get('dv'));
+
+    var phoneOk = function () {
+      var d = phone.value.replace(/\D/g, '').replace(/^(0084|84)(?=\d{9,10}$)/, '0');
+      return /^0\d{9,10}$/.test(d);
+    };
+    var markPhone = function (ok) {
+      phoneField.classList.toggle('is-err', !ok);
+      phone.setAttribute('aria-invalid', !ok);
+    };
+    var showMsg = function (ok, text) {
+      msg.className = 'js-form-msg ' + (ok ? 'form-done' : 'form-fail');
+      msg.textContent = text;
+      if (!ok) {
+        msg.insertAdjacentHTML('beforeend', ' Hoặc gọi <a href="tel:0918919495">0918.919.495</a>, nhắn <a href="https://zalo.me/0918919495" target="_blank" rel="noopener noreferrer">Zalo</a> để được báo giá ngay.');
+      }
+      msg.hidden = false;
+      msg.focus();
+    };
+    phone.addEventListener('input', function () { if (phoneOk()) markPhone(true); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+      msg.hidden = true;
+      markPhone(phoneOk());
+      if (!phoneOk()) { phone.focus(); return; }
+      var data = { formType: 'contact', page: location.href };
+      ['name', 'phone', 'service', 'address', 'message', '_hp'].forEach(function (k) { data[k] = form.elements[k].value; });
+      sending = true;
+      submit.disabled = true;
+      submit.classList.add('is-loading');
+      submit.textContent = 'Đang gửi...';
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 30000);
+      // text/plain: tránh CORS preflight mà Apps Script không trả lời được
+      fetch(GAS_EXEC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), signal: ctrl.signal })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (r.ok) {
+            form.reset();
+            showMsg(true, 'Đã nhận được yêu cầu. Thành Nam sẽ gọi lại cho anh/chị sớm nhất.');
+          } else {
+            showMsg(false, (r.error || 'Chưa gửi được yêu cầu').replace(/\.?$/, '.'));
+          }
+        })
+        .catch(function () { showMsg(false, 'Chưa xác nhận được yêu cầu đã gửi. Anh/chị vui lòng thử lại.'); })
+        .then(function () {
+          clearTimeout(timer);
+          sending = false;
+          submit.disabled = false;
+          submit.classList.remove('is-loading');
+          submit.textContent = submitText;
+        });
+    });
+  }
+
   window.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && oc.classList.contains('is-open')) setMenu(false);
   });

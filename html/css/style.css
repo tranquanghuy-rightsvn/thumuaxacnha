@@ -1037,3 +1037,18 @@ a.svc { color: inherit; }
 .site-video__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px; color: var(--white); font: 600 15px/1.4 var(--f-head); pointer-events: none; }
 .site-video.is-playing .site-video__play, .site-video.is-playing .site-video__cap { display: none; }
 @media (min-width: 900px) { .site-video { aspect-ratio: auto; } .site-video__icon { width: 96px; height: 96px; } }
+
+/* ---------- bảng giá theo dịch vụ + form liên hệ báo giá ---------- */
+.price-sec { scroll-margin-top: 90px; }
+.price-sec + .price-sec { margin-top: 48px; }
+.price-tag { display: inline-block; margin-bottom: 10px; padding: 5px 12px; background: var(--blue-light); color: var(--blue-dark); font-size: 14px; font-weight: 700; }
+.price-note { margin: 0 0 14px; }
+.price-h3 { margin: 22px 0 10px; font: 700 18px/1.3 var(--f-head); color: var(--title); }
+.price-sec .table-wrap + .price-note { margin-top: 14px; }
+.price-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+/* Ô bẫy bot: BẮT BUỘC ẩn. Mất rule này thì khách điền vào ô bẫy và yêu cầu bị bỏ qua im lặng. */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-fail a { font-weight: 700; color: inherit; text-decoration: underline; }
+.js-form-msg[hidden] { display: none; }
+.price-cta .button { margin: 0; }
+.js-form-msg { margin: 0 0 14px; }
