@@ -1052,3 +1052,9 @@ a.svc { color: inherit; }
 .js-form-msg[hidden] { display: none; }
 .price-cta .button { margin: 0; }
 .js-form-msg { margin: 0 0 14px; }
+
+/* Công trình thực tế: mỗi công trình một ảnh kèm chú thích */
+.site-photos--cap figure { background: var(--white); }
+.site-photos--cap figcaption { padding: 10px 12px 12px; font-size: 14px; line-height: 1.4; }
+.site-photos--cap strong { display: block; color: var(--title); }
+.site-photos--cap span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
